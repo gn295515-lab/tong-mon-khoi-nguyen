@@ -3,208 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <title>Tông Môn Khởi Nguyên</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-body{
-  margin:0;
-  font-family: "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top,#1e293b,#020617);
-  color:#f8fafc;
-}
-header{
-  padding:15px 30px;
-  background: rgba(2,6,23,0.85);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-header h1{margin:0;font-size:22px}
-#stats span{margin-left:15px}
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #1b2735, #090a0f);
+        color: #fff;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
 
-#container{
-  display:flex;
-  height:calc(100vh - 60px);
-}
-#menu{
-  width:220px;
-  background: rgba(15,23,42,0.9);
-  padding:15px;
-}
-#menu button{
-  width:100%;
-  margin:8px 0;
-  padding:10px;
-  border:none;
-  border-radius:10px;
-  background: linear-gradient(135deg,#7c3aed,#4f46e5);
-  color:white;
-  font-size:15px;
-  cursor:pointer;
-}
-#menu button:hover{
-  background: linear-gradient(135deg,#a78bfa,#6366f1);
-}
+    header {
+        padding: 40px 20px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(255,215,0,0.15), transparent);
+    }
 
-#main{
-  flex:1;
-  padding:25px;
-  overflow:auto;
-}
-.box{
-  max-width:900px;
-  background: rgba(30,41,59,0.85);
-  border-radius:18px;
-  padding:20px;
-  box-shadow:0 20px 40px rgba(0,0,0,0.5);
-}
+    header h1 {
+        font-size: 48px;
+        margin: 0;
+        color: gold;
+        letter-spacing: 2px;
+        text-shadow: 0 0 15px rgba(255,215,0,0.6);
+    }
 
-.grid{
-  display:grid;
-  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
-  gap:20px;
-}
-.card{
-  background: rgba(2,6,23,0.6);
-  border-radius:16px;
-  padding:15px;
-  text-align:center;
-}
-.avatar{
-  width:90px;
-  height:90px;
-  margin:0 auto 10px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:40px;
-  background: radial-gradient(circle at top,#c084fc,#4c1d95);
-}
-.card .name{font-size:17px;margin:5px 0}
-.card .info{font-size:14px;color:#cbd5f5}
+    header p {
+        opacity: 0.85;
+        margin-top: 10px;
+        font-size: 18px;
+    }
 
-.action{
-  margin-top:10px;
-  padding:7px 14px;
-  border:none;
-  border-radius:12px;
-  background:#22c55e;
-  color:#022c22;
-  cursor:pointer;
-}
-.action:hover{background:#4ade80}
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        color: #7df9ff;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, gold, orange);
+        color: #000;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 0 15px rgba(255,215,0,0.6);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255,215,0,0.9);
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        opacity: 0.5;
+        font-size: 14px;
+    }
+
+    /* sao bay nền */
+    .star {
+        position: fixed;
+        width: 2px;
+        height: 2px;
+        background: white;
+        opacity: 0.8;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-10vh);
+        }
+        to {
+            transform: translateY(110vh);
+        }
+    }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>🏯 Tông Môn Khởi Nguyên</h1>
-  <div id="stats">
-    Danh vọng: <span id="dv">0</span>
-    Linh thạch: <span id="lt">0</span>
-    Linh thảo: <span id="lth">0</span>
-  </div>
+    <h1>TÔNG MÔN KHỞI NGUYÊN</h1>
+    <p>Khởi đầu tu hành – xây dựng tông môn – bước vào tiên đạo</p>
 </header>
 
-<div id="container">
-  <div id="menu">
-    <button onclick="show('tongmon')">Tông môn</button>
-    <button onclick="show('detu')">Đệ tử</button>
-    <button onclick="show('linhdien')">Linh điền</button>
-    <button onclick="show('luyendan')">Luyện đan</button>
-    <button onclick="show('kinhdoanh')">Kinh doanh</button>
-  </div>
-  <div id="main">
-    <div class="box" id="content"></div>
-  </div>
+<div class="container">
+
+    <div class="card">
+        <h2>📜 Giới thiệu</h2>
+        <p>
+            Đây là thế giới tu tiên nơi mỗi lựa chọn đều ảnh hưởng đến vận mệnh tông môn.
+            Từ một môn phái nhỏ bé, từng bước tranh thiên đoạt đạo, bước lên đỉnh cao.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>⚔️ Tính năng (đang phát triển)</h2>
+        <ul>
+            <li>Chiêu mộ đệ tử</li>
+            <li>Nâng cấp tông môn</li>
+            <li>Cảnh giới & linh căn</li>
+            <li>Sự kiện ngẫu nhiên</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🚀 Bắt đầu</h2>
+        <p>Chuẩn bị bước vào con đường tu tiên?</p>
+        <a class="btn" href="#">Bắt đầu hành trình</a>
+    </div>
+
 </div>
 
+<footer>
+    © 2026 – Tông Môn Khởi Nguyên
+</footer>
+
 <script>
-let game = JSON.parse(localStorage.getItem("tongmon_save")) || {
-  danhVong:10,
-  linhThach:100,
-  linhThao:0,
-  disciples:[
-    {name:"Lâm Thanh",root:"Mộc linh căn",lv:1},
-    {name:"Hàn Vũ",root:"Thủy linh căn",lv:1},
-    {name:"Diệp Hỏa",root:"Hỏa linh căn",lv:1}
-  ]
-};
-
-function save(){
-  localStorage.setItem("tongmon_save",JSON.stringify(game));
-  dv.innerText=game.danhVong;
-  lt.innerText=game.linhThach;
-  lth.innerText=game.linhThao;
-}
-
-function show(type){
-  const c=document.getElementById("content");
-  if(type==="tongmon"){
-    c.innerHTML=`<h2>Tông môn</h2>
-    <p>Một tông môn sơ khai ẩn giữa núi sâu, vận mệnh đang chờ được khai mở.</p>`;
-  }
-
-  if(type==="detu"){
-    let html=`<h2>Đệ tử</h2><div class="grid">`;
-    game.disciples.forEach(d=>{
-      html+=`
-      <div class="card">
-        <div class="avatar">🧙</div>
-        <div class="name">${d.name}</div>
-        <div class="info">${d.root}</div>
-        <div class="info">Luyện Khí tầng ${d.lv}</div>
-        <button class="action" onclick="train('${d.name}')">Huấn luyện</button>
-      </div>`;
-    });
-    html+=`</div>`;
-    c.innerHTML=html;
-  }
-
-  if(type==="linhdien"){
-    c.innerHTML=`<h2>Linh điền</h2>
-    <p>Linh thảo hiện có: ${game.linhThao}</p>
-    <button class="action" onclick="harvest()">Thu hoạch</button>`;
-  }
-
-  if(type==="luyendan"){
-    c.innerHTML=`<h2>Luyện đan</h2>
-    <button class="action" onclick="alchemy()">Luyện đan</button>`;
-  }
-
-  if(type==="kinhdoanh"){
-    c.innerHTML=`<h2>Kinh doanh</h2>
-    <button class="action" onclick="sell()">Bán linh thảo</button>`;
-  }
-}
-
-function harvest(){
-  game.linhThao++;
-  save(); show("linhdien");
-}
-function alchemy(){
-  if(game.linhThao>0){
-    game.linhThao--;
-    game.danhVong++;
-    alert("✨ Luyện đan thành công");
-    save();
-  }else alert("❌ Không đủ linh thảo");
-}
-function sell(){
-  if(game.linhThao>0){
-    game.linhThao--;
-    game.linhThach+=5;
-    save(); show("kinhdoanh");
-  }else alert("❌ Không có linh thảo");
-}
-function train(name){
-  const d=game.disciples.find(x=>x.name===name);
-  d.lv++;
-  game.danhVong++;
-  save(); show("detu");
-}
-
-save();
-show("tongmon");
+    // tạo sao rơi
+    for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.animationDuration = (Math.random() * 5 + 3) + 's';
+        star.style.opacity = Math.random();
+        document.body.appendChild(star);
+    }
 </script>
 
 </body>
